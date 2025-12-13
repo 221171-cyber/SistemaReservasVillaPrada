@@ -72,3 +72,13 @@ def eliminar_reserva(id: int, db: Session = Depends(get_db)):
     if not eliminado:
         raise HTTPException(status_code=404, detail="Reserva no encontrada")
     return {"mensaje": "Reserva eliminada correctamente"}
+
+# ============================================================
+# ENDPOINT DE PRUEBA - WILMER
+# ============================================================
+@router.get("/wilmer/test")
+def wilmer_test():
+    return {
+        "autor": "Wilmer",
+        "mensaje": "Servicio de reservas implementado por Wilmer"
+    }
